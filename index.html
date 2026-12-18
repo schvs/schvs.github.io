@@ -30,14 +30,42 @@
     }
 
     .card {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       max-width: 480px;
       width: 100%;
-      padding: 32px 28px;
+      padding: 36px 28px 32px;
       text-align: center;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      background: #21262d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
     }
 
     .avatar {
@@ -46,7 +74,7 @@
       border-radius: 50%;
       border: 2px solid var(--accent);
       margin-bottom: 16px;
-      image-rendering: pixelated;
+      object-fit: cover;
     }
 
     h1 {
@@ -110,16 +138,21 @@
 </head>
 <body>
   <main class="card">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-eo" onclick="setLang('eo')">EO</button>
+      <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+    </div>
+
     <img class="avatar" src="avatar.jpg" alt="Dmitrio">
     <h1>Dmitrio</h1>
-    <div class="handle">@schvs · li/lin</div>
+    <div class="handle" id="handle">@schvs · li/lin</div>
 
-    <p class="bio">
+    <p class="bio" id="bio">
       Saluton! Mi estas Dmitrio. Mi ŝatas ludi goon kaj ŝakon,
       foti naturon kaj kreskigi kristalojn.
     </p>
 
-    <div class="tags">
+    <div class="tags" id="tags">
       <span class="tag">Esperanto</span>
       <span class="tag">Goo</span>
       <span class="tag">Ŝako</span>
@@ -129,9 +162,36 @@
 
     <nav class="links">
       <a class="link-btn" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-      <a class="link-btn" href="https://esperanto.masto.host/@sychevis" target="_blank" rel="noopener">Mastodon</a>
-      <a class="link-btn" href="https://t.me/sychevis" target="_blank" rel="noopener">Telegram</a>
+      <a class="link-btn" href="https://masto.host" target="_blank" rel="noopener">Mastodon</a>
+      <a class="link-btn" href="https://t.me" target="_blank" rel="noopener">Telegram</a>
     </nav>
   </main>
+
+  <script>
+    const content = {
+      eo: {
+        handle: '@schvs · li/lin',
+        bio: 'Saluton! Mi estas Dmitrio. Mi ŝatas ludi goon kaj ŝakon, foti naturon kaj kreskigi kristalojn.',
+        tags: ['Esperanto', 'Goo', 'Ŝako', 'Kristaloj', 'Pejzaĝoj']
+      },
+      ru: {
+        handle: '@schvs · он/его',
+        bio: 'Привет! Я Дмитрио. Люблю играть в го и шахматы, фотографировать природу и выращивать кристаллы.',
+        tags: ['Эсперанто', 'Го', 'Шахматы', 'Кристаллы', 'Пейзажи']
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('handle').textContent = content[lang].handle;
+      document.getElementById('bio').textContent = content[lang].bio;
+      document.getElementById('tags').innerHTML = content[lang].tags
+        .map(tag => `<span class="tag">${tag}</span>`)
+        .join('');
+
+      document.getElementById('btn-eo').classList.toggle('active', lang === 'eo');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    }
+  </script>
 </body>
 </html>
